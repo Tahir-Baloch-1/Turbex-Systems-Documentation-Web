@@ -64,7 +64,7 @@ export default function App() {
     <>
       <header>
         <button className="menu" onClick={() => setMenu(!menu)} aria-label="Menu">☰</button>
-        <a className="logo" href={`#${pages[0].id}`}>Turbex</a>
+        <a className="logo" href={`#${pages[0].id}`}><img src="/favicon/favicon-32x32.png" alt="" /><span>Turbex</span></a>
         <input type="search" placeholder="Search (Ctrl+K)" value={query}
           onChange={e => { setQuery(e.target.value); setMenu(true); }} />
         <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>

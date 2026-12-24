@@ -26,6 +26,10 @@ export default function Hero({ start }) {
   useEffect(() => typeCode([code.current]), []);
   return (
     <section className="hero">
+      <div className="brand">
+        <img src="/favicon/favicon-32x32.png" alt="" />
+        <span>Turbex</span>
+      </div>
       <h1>JavaScript ko HTML jaisa likho</h1>
       <p>Ek modern, simple frontend library jo aapke code ko clean rakhti hai.</p>
       <a className="cta" href={`#${start}`}>Seekhna shuru karein</a>
