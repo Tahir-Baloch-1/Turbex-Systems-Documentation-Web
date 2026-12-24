@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { marked } from 'marked';
-import { pages } from '../pages.js';
+import { englishPages, pages } from '../pages.js';
 import { highlight } from '../highlight.js';
 import { typeCode } from '../typing.js';
 
@@ -16,14 +16,24 @@ const save = (key, value) => {
 
 export default function Documentation() {
   const { pageId } = useParams();
-  const index = Math.max(pages.findIndex(page => page.id === pageId), 0);
-  const page = pages[index];
+  const [language, setLanguage] = useState(() => load('documentation-language', 'english'));
+  const [showLanguageModal, setShowLanguageModal] = useState(() => !localStorage.getItem('documentation-language'));
   const [query, setQuery] = useState('');
   const [read, setRead] = useState(() => load('read', []));
   const [toc, setToc] = useState([]);
   const [menu, setMenu] = useState(false);
   const article = useRef(null);
-  const html = useMemo(() => ({ __html: marked.parse(page?.md || '') }), [page]);
+  const activePages = language === 'english' ? englishPages : pages;
+  const index = Math.max(activePages.findIndex(page => page.id === pageId), 0);
+  const page = activePages[index];
+  const localizedMarkdown = useMemo(() => page?.md || '', [page]);
+  const html = useMemo(() => ({ __html: marked.parse(localizedMarkdown) }), [localizedMarkdown]);
+
+  const chooseLanguage = nextLanguage => {
+    setLanguage(nextLanguage);
+    save('documentation-language', nextLanguage);
+    setShowLanguageModal(false);
+  };
 
   useEffect(() => {
     if (!article.current || !page) return;
@@ -51,14 +61,31 @@ export default function Documentation() {
   }, [page]);
 
   const q = query.toLowerCase();
-  const found = pages.filter(item => (item.title + item.md).toLowerCase().includes(q));
+  const found = activePages.filter(item => (item.title + item.md).toLowerCase().includes(q));
   const groups = [...new Set(found.map(item => item.group))];
 
   return (
     <div className="docs-layout">
+      {showLanguageModal && (
+        <div className="language-modal-backdrop" role="presentation">
+          <section className="language-modal" role="dialog" aria-modal="true" aria-labelledby="language-title">
+            <p className="eyebrow">Documentation language</p>
+            <h2 id="language-title">Choose how you want to learn</h2>
+            <p>English is selected by default. You can switch to Roman Urdu at any time.</p>
+            <div className="language-options">
+              <button className={language === 'english' ? 'selected' : ''} onClick={() => chooseLanguage('english')}>
+                <strong>English</strong><span>Read documentation in English</span>
+              </button>
+              <button className={language === 'roman-urdu' ? 'selected' : ''} onClick={() => chooseLanguage('roman-urdu')}>
+                <strong>Roman Urdu</strong><span>Roman Urdu mein documentation parhein</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
       <aside className={`docs-nav ${menu ? 'open' : ''}`}>
-        <progress max={pages.length} value={read.length} />
-        <small>{read.length} / {pages.length} pages read</small>
+        <progress max={activePages.length} value={read.length} />
+        <small>{read.length} / {activePages.length} pages read</small>
         <input type="search" placeholder="Search documentation" value={query} onChange={event => setQuery(event.target.value)} />
         {groups.map(group => (
           <details key={group} open={Boolean(q) || group === page.group}>
@@ -71,12 +98,16 @@ export default function Documentation() {
       </aside>
       <main className="docs-main">
         <button className="docs-menu" onClick={() => setMenu(!menu)}>Documentation Menu</button>
+        <div className="language-switch" aria-label="Documentation language">
+          <button className={language === 'english' ? 'active' : ''} onClick={() => chooseLanguage('english')}>English</button>
+          <button className={language === 'roman-urdu' ? 'active' : ''} onClick={() => chooseLanguage('roman-urdu')}>Roman Urdu</button>
+        </div>
         <small>Documentation &gt; {page.group}{page.title !== page.group && ` > ${page.title}`}</small>
         <h1>{page.title}</h1>
         <article ref={article} dangerouslySetInnerHTML={html} />
         <div className="pager">
-          {index > 0 ? <Link to={`/docs/${pages[index - 1].id}`}>Previous: {pages[index - 1].title}</Link> : <span />}
-          {index < pages.length - 1 && <Link to={`/docs/${pages[index + 1].id}`}>Next: {pages[index + 1].title}</Link>}
+          {index > 0 ? <Link to={`/docs/${activePages[index - 1].id}`}>Previous: {activePages[index - 1].title}</Link> : <span />}
+          {index < activePages.length - 1 && <Link to={`/docs/${activePages[index + 1].id}`}>Next: {activePages[index + 1].title}</Link>}
         </div>
       </main>
       <aside className="docs-toc">
