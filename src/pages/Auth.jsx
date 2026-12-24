@@ -35,7 +35,11 @@ export default function Auth({ refreshUser }) {
       await refreshUser();
       navigate('/docs', { replace: true });
     } catch (err) {
-      setError(err.message || 'Authentication failed.');
+      if (err?.message === 'Failed to fetch' || err?.name === 'TypeError') {
+        setError('Cannot reach Appwrite from this browser. Add this app as a Web platform in Appwrite (Settings > Platforms), for example http://localhost:5173, and add the same hostname for your deployed domain.');
+      } else {
+        setError(err.message || 'Authentication failed.');
+      }
     } finally {
       setBusy(false);
     }
