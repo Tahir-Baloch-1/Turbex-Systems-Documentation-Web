@@ -2,6 +2,8 @@
 
 Turbex Documentation is a modern, responsive documentation website for learning and exploring Turbex concepts. It presents practical examples, syntax references, implementation patterns, and use cases in an organized, easy-to-navigate interface.
 
+The site includes public Home and About pages, plus Appwrite-protected Documentation pages. Documentation access requires users to log in or create an account.
+
 ## Features
 
 - Searchable documentation pages
@@ -12,6 +14,9 @@ Turbex Documentation is a modern, responsive documentation website for learning 
 - Code syntax highlighting and copy actions
 - Built-in documentation search
 - Locally persisted user preferences
+- Public Home and About pages
+- Appwrite login and sign-up
+- Authentication-protected documentation
 
 ## Technology Stack
 
@@ -19,6 +24,7 @@ Turbex Documentation is a modern, responsive documentation website for learning 
 - Vite 7
 - Marked
 - JavaScript and CSS
+- Appwrite
 
 ## Getting Started
 
@@ -65,6 +71,8 @@ npm run preview
 │   ├── App.jsx          # Main application layout and behavior
 │   ├── Hero.jsx         # Landing-page hero component
 │   ├── content.md       # Documentation source content
+│   ├── config/
+│   │   └── appwrite.js  # Appwrite client configuration
 │   ├── highlight.js     # Code highlighting utilities
 │   ├── main.jsx         # React entry point
 │   ├── pages.js         # Documentation page parsing
@@ -74,6 +82,17 @@ npm run preview
 ├── package.json         # Project scripts and dependencies
 └── vite.config.js       # Vite configuration
 ```
+
+## Appwrite Configuration
+
+Copy `.env.example` to `.env` and add the project values:
+
+```text
+VITE_APPWRITE_ENDPOINT=https://cloud.appwrite.io/v1
+VITE_APPWRITE_PROJECT_ID=your_appwrite_project_id
+```
+
+Enable Email/Password authentication in the Appwrite project and add the deployed website URL to its allowed platforms. `.env` is ignored by Git.
 
 ## Deployment
 

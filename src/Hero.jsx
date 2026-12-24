@@ -30,9 +30,10 @@ export default function Hero({ start }) {
         <img src="/favicon/favicon-32x32.png" alt="" />
         <span>Turbex</span>
       </div>
+      <p className="hero-kicker">A clearer way to build for the web</p>
       <h1>JavaScript ko HTML jaisa likho</h1>
-      <p>Ek modern, simple frontend library jo aapke code ko clean rakhti hai.</p>
-      <a className="cta" href={`#${start}`}>Seekhna shuru karein</a>
+      <p className="hero-lead">Ek modern, simple frontend library jo aapke code ko clean aur aasan rakhti hai.</p>
+      <a className="cta" href={start}>Seekhna shuru karein</a>
       <div className="demo">
         <pre><code ref={code}>{demo}</code></pre>
         <div>
