@@ -4,6 +4,7 @@ import { marked } from 'marked';
 import { englishPages, pages } from '../pages.js';
 import { highlight } from '../highlight.js';
 import { typeCode } from '../typing.js';
+import { useLanguage } from '../language.js';
 
 marked.use({ renderer: { code: ({ text }) => `<pre><code>${highlight(text)}</code></pre>` } });
 
@@ -16,7 +17,7 @@ const save = (key, value) => {
 
 export default function Documentation() {
   const { pageId } = useParams();
-  const [language, setLanguage] = useState(() => load('documentation-language', 'english'));
+  const [language, setLanguage] = useLanguage();
   const [showLanguageModal, setShowLanguageModal] = useState(() => !localStorage.getItem('documentation-language'));
   const [query, setQuery] = useState('');
   const [read, setRead] = useState(() => load('read', []));
@@ -31,7 +32,6 @@ export default function Documentation() {
 
   const chooseLanguage = nextLanguage => {
     setLanguage(nextLanguage);
-    save('documentation-language', nextLanguage);
     setShowLanguageModal(false);
   };
 

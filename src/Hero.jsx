@@ -20,9 +20,10 @@ const features = [
   ['Reactive state', 'useState, derived, Global aur Send ek hi jagah.'],
 ];
 
-export default function Hero({ start }) {
+export default function Hero({ start, language = 'english' }) {
   const [n, setN] = useState(0);
   const code = useRef(null);
+  const romanUrdu = language === 'roman-urdu';
   useEffect(() => typeCode([code.current]), []);
   return (
     <section className="hero">
@@ -30,14 +31,14 @@ export default function Hero({ start }) {
         <img src="/favicon/favicon-32x32.png" alt="" />
         <span>Turbex</span>
       </div>
-      <p className="hero-kicker">A clearer way to build for the web</p>
-      <h1>JavaScript ko HTML jaisa likho</h1>
-      <p className="hero-lead">Ek modern, simple frontend library jo aapke code ko clean aur aasan rakhti hai.</p>
-      <a className="cta" href={start}>Seekhna shuru karein</a>
+      <p className="hero-kicker">{romanUrdu ? 'Web ke liye zyada clear tareeqa' : 'A clearer way to build for the web'}</p>
+      <h1>{romanUrdu ? 'JavaScript ko HTML jaisa likhein' : 'Write JavaScript like HTML'}</h1>
+      <p className="hero-lead">{romanUrdu ? 'Ek modern, simple frontend library jo aapka code clean aur aasaan rakhti hai.' : 'A modern, simple frontend library that keeps your code clean and approachable.'}</p>
+      <a className="cta" href={start}>{romanUrdu ? 'Seekhna shuru karein' : 'Start learning'}</a>
       <div className="demo">
         <pre><code ref={code}>{demo}</code></pre>
         <div>
-          <small>Is ka nateeja (React mein simulate kiya hua)</small>
+          <small>{romanUrdu ? 'Is ka nateeja (React mein simulate kiya hua)' : 'Result (simulated in React)'}</small>
           <button onClick={() => setN(n + 1)}>{n} x 2 = {n * 2}</button>
         </div>
       </div>
